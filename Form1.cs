@@ -35,10 +35,25 @@ namespace lista_de_tarefas
             List<string> checkedValues = new List<string>();
             foreach (var item in List.CheckedItems)
             {
-                List.Items.Remove(item);
-                listaBox.Items.Remove((string)item);
-                listaTarefas.Remove((string)item);
+                checkedValues.Add(item.ToString());
             }
+            do
+            {
+                for (int i = 0; i > listaTarefas.Count; i++)
+                {
+                    if (listaTarefas[i] == checkedValues[1])
+                    {
+                        if (checkedValues[i] == null)
+                        {
+                            continue;
+                        }
+                        listaTarefas.RemoveAt(i);
+                        listaBox.Items.RemoveAt(i);
+                        List.Items.RemoveAt(i);
+                        checkedValues.RemoveAt(i);
+                    }
+                }
+            } while (checkedValues.Count > 0);
         }
     }
 }
