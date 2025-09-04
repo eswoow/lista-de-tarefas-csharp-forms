@@ -77,7 +77,6 @@
             removeTarFeitos.TabIndex = 3;
             removeTarFeitos.Text = "-";
             removeTarFeitos.UseVisualStyleBackColor = true;
-            removeTarFeitos.Click += removeTarFeitos_Click;
             // 
             // adTarefas
             // 

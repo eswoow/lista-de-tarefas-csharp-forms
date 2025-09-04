@@ -37,23 +37,29 @@ namespace lista_de_tarefas
             {
                 checkedValues.Add(item.ToString());
             }
-            do
+            foreach (var item in checkedValues)
             {
-                for (int i = 0; i > listaTarefas.Count; i++)
-                {
-                    if (listaTarefas[i] == checkedValues[1])
-                    {
-                        if (checkedValues[i] == null)
-                        {
-                            continue;
-                        }
-                        listaTarefas.RemoveAt(i);
-                        listaBox.Items.RemoveAt(i);
-                        List.Items.RemoveAt(i);
-                        checkedValues.RemoveAt(i);
-                    }
-                }
-            } while (checkedValues.Count > 0);
+                listaTarefas.Remove(item);
+            }
+
+            List.Items.Clear();
+            listaBox.Items.Clear();
+            foreach (var tarefa in listaTarefas)
+            {
+                List.Items.Add(tarefa);
+                listaBox.Items.Add(tarefa);
+            }
+        }
+        private void AtualizarListas()
+        {
+            List.Items.Clear();
+            listaBox.Items.Clear();
+
+            foreach (string tarefa in listaTarefas)
+            {
+                List.Items.Add(tarefa);
+                listaBox.Items.Add(tarefa);
+            }
         }
     }
 }
