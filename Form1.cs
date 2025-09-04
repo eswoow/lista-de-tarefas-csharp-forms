@@ -18,7 +18,6 @@ namespace lista_de_tarefas
             nomeTar = nomeTarefa.Text;
             listaTarefas.Add(nomeTar);
             List.Items.Clear();
-            listaBox.Items.Clear();
             nomeTarefa.Clear();
             for (int i = 0; i < listaTarefas.Count; i++)
             {
@@ -27,7 +26,6 @@ namespace lista_de_tarefas
                     continue;
                 }
                 List.Items.Add(listaTarefas[i]);
-                listaBox.Items.Add(listaTarefas[i]);
             }
         }
         private void removeTarFeitos_Click(object sender, EventArgs e)
@@ -41,24 +39,10 @@ namespace lista_de_tarefas
             {
                 listaTarefas.Remove(item);
             }
-
             List.Items.Clear();
-            listaBox.Items.Clear();
             foreach (var tarefa in listaTarefas)
             {
                 List.Items.Add(tarefa);
-                listaBox.Items.Add(tarefa);
-            }
-        }
-        private void AtualizarListas()
-        {
-            List.Items.Clear();
-            listaBox.Items.Clear();
-
-            foreach (string tarefa in listaTarefas)
-            {
-                List.Items.Add(tarefa);
-                listaBox.Items.Add(tarefa);
             }
         }
     }

@@ -29,36 +29,56 @@
         private void InitializeComponent()
         {
             grupTarefas = new GroupBox();
+            removeTarFeitos = new Button();
+            label2 = new Label();
             List = new CheckedListBox();
             lista = new Label();
-            removeTarFeitos = new Button();
             adTarefas = new Button();
             panel1 = new Panel();
-            listaBox = new ComboBox();
             nomeTarefa = new TextBox();
             label1 = new Label();
-            label2 = new Label();
             grupTarefas.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
             // grupTarefas
             // 
+            grupTarefas.Controls.Add(removeTarFeitos);
+            grupTarefas.Controls.Add(label2);
             grupTarefas.Controls.Add(List);
             grupTarefas.Controls.Add(lista);
-            grupTarefas.Location = new Point(514, 12);
+            grupTarefas.Location = new Point(0, 61);
             grupTarefas.Name = "grupTarefas";
-            grupTarefas.Size = new Size(242, 418);
+            grupTarefas.Size = new Size(417, 327);
             grupTarefas.TabIndex = 1;
             grupTarefas.TabStop = false;
             grupTarefas.Text = "Tarefas";
+            // 
+            // removeTarFeitos
+            // 
+            removeTarFeitos.Location = new Point(382, 296);
+            removeTarFeitos.Name = "removeTarFeitos";
+            removeTarFeitos.Size = new Size(20, 23);
+            removeTarFeitos.TabIndex = 3;
+            removeTarFeitos.Text = "-";
+            removeTarFeitos.UseVisualStyleBackColor = true;
+            removeTarFeitos.Click += removeTarFeitos_Click;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(12, 300);
+            label2.Name = "label2";
+            label2.Size = new Size(331, 15);
+            label2.TabIndex = 2;
+            label2.Text = "Selecione quais tarefas apagar acima e aperte o botão ao lado";
             // 
             // List
             // 
             List.FormattingEnabled = true;
             List.Location = new Point(12, 19);
             List.Name = "List";
-            List.Size = new Size(224, 364);
+            List.Size = new Size(390, 274);
             List.TabIndex = 1;
             // 
             // lista
@@ -69,20 +89,11 @@
             lista.Size = new Size(0, 15);
             lista.TabIndex = 0;
             // 
-            // removeTarFeitos
-            // 
-            removeTarFeitos.Location = new Point(44, 389);
-            removeTarFeitos.Name = "removeTarFeitos";
-            removeTarFeitos.Size = new Size(20, 23);
-            removeTarFeitos.TabIndex = 3;
-            removeTarFeitos.Text = "-";
-            removeTarFeitos.UseVisualStyleBackColor = true;
-            // 
             // adTarefas
             // 
-            adTarefas.Location = new Point(16, 389);
+            adTarefas.Location = new Point(382, 32);
             adTarefas.Name = "adTarefas";
-            adTarefas.Size = new Size(22, 23);
+            adTarefas.Size = new Size(20, 23);
             adTarefas.TabIndex = 0;
             adTarefas.Text = "+";
             adTarefas.UseVisualStyleBackColor = true;
@@ -90,9 +101,7 @@
             // 
             // panel1
             // 
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(removeTarFeitos);
-            panel1.Controls.Add(listaBox);
+            panel1.Controls.Add(grupTarefas);
             panel1.Controls.Add(nomeTarefa);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(adTarefas);
@@ -101,19 +110,11 @@
             panel1.Size = new Size(417, 418);
             panel1.TabIndex = 2;
             // 
-            // listaBox
-            // 
-            listaBox.FormattingEnabled = true;
-            listaBox.Location = new Point(16, 363);
-            listaBox.Name = "listaBox";
-            listaBox.Size = new Size(379, 23);
-            listaBox.TabIndex = 3;
-            // 
             // nomeTarefa
             // 
-            nomeTarefa.Location = new Point(16, 32);
+            nomeTarefa.Location = new Point(12, 32);
             nomeTarefa.Name = "nomeTarefa";
-            nomeTarefa.Size = new Size(382, 23);
+            nomeTarefa.Size = new Size(362, 23);
             nomeTarefa.TabIndex = 2;
             // 
             // label1
@@ -125,22 +126,12 @@
             label1.TabIndex = 1;
             label1.Text = "Nome da tarefa";
             // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(16, 345);
-            label2.Name = "label2";
-            label2.Size = new Size(153, 15);
-            label2.TabIndex = 4;
-            label2.Text = "Escolha qual tarefa remover";
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(495, 408);
             Controls.Add(panel1);
-            Controls.Add(grupTarefas);
             Name = "Form1";
             Text = "Lista de tarefas";
             grupTarefas.ResumeLayout(false);
@@ -159,7 +150,6 @@
         private Label label1;
         private Button removeTarFeitos;
         private CheckedListBox List;
-        private ComboBox listaBox;
         private Label label2;
     }
 }
